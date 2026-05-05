@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <section class="timer-panel">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Focus Session</p>
+            <h1 id="app-title">Pomodoro</h1>
+          </div>
+          <button class="icon-button" id="sound-toggle" type="button" aria-pressed="true" aria-label="Sound on" title="Sound">
+            <span aria-hidden="true">♪</span>
+          </button>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Timer modes">
+          <button class="mode-tab active" type="button" data-mode="focus" role="tab" aria-selected="true">Focus</button>
+          <button class="mode-tab" type="button" data-mode="short" role="tab" aria-selected="false">Short</button>
+          <button class="mode-tab" type="button" data-mode="long" role="tab" aria-selected="false">Long</button>
+        </div>
+
+        <div class="clock-wrap" aria-live="polite">
+          <div class="progress-ring" id="progress-ring">
+            <div class="tomato-mark" aria-hidden="true">
+              <span class="leaf"></span>
+            </div>
+            <div class="time-readout">
+              <span id="time">25:00</span>
+              <small id="mode-label">Focus time</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Timer controls">
+          <button class="primary" id="start-pause" type="button">Start</button>
+          <button id="reset" type="button">Reset</button>
+          <button id="skip" type="button">Skip</button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Pomodoro settings and progress">
+        <section class="progress-summary">
+          <div>
+            <p class="eyebrow">Today</p>
+            <strong id="completed-count">0</strong>
+            <span>pomodoros</span>
+          </div>
+          <div>
+            <p class="eyebrow">Round</p>
+            <strong id="round-count">1</strong>
+            <span>of 4</span>
+          </div>
+        </section>
+
+        <section class="settings" aria-labelledby="settings-title">
+          <h2 id="settings-title">Durations</h2>
+          <label>
+            <span>Focus</span>
+            <input id="focus-minutes" type="number" min="1" max="120" value="25">
+          </label>
+          <label>
+            <span>Short break</span>
+            <input id="short-minutes" type="number" min="1" max="60" value="5">
+          </label>
+          <label>
+            <span>Long break</span>
+            <input id="long-minutes" type="number" min="1" max="90" value="15">
+          </label>
+          <label>
+            <span>Long break every</span>
+            <input id="rounds-before-long" type="number" min="2" max="12" value="4">
+          </label>
+        </section>
+
+        <section class="task-section" aria-labelledby="task-title">
+          <h2 id="task-title">Current Task</h2>
+          <textarea id="task-input" rows="4" maxlength="160" placeholder="What are you focusing on?"></textarea>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
